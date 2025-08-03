@@ -1,0 +1,326 @@
+{
+  "meta": {
+    "projectName": "TidalTrips",
+    "version": "1.0.0",
+    "description": "Surf-inspired travel deals landing page built with HTML, CSS, JS & SVG.",
+    "author": "YOUR_NAME",
+    "license": "MIT"
+  },
+
+  "assets": {
+    "images": {
+      "fallbackHero": "back.png",
+      "destinations": [
+        "img/dest_bali.jpg",
+        "img/dest_kyoto.jpg",
+        "img/dest_azores.jpg",
+        "img/dest_rome.jpg"
+      ]
+    },
+    "icons": {
+      "bell": "icons/bell.svg",
+      "inbox": "icons/inbox.svg",
+      "arrowRight": "icons/arrow-right.svg",
+      "playHexagon": "icons/play-hex.svg"
+    },
+    "fonts": [
+      {
+        "family": "Poppins",
+        "weights": [400,600,700],
+        "url": "https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      },
+      {
+        "family": "Merriweather",
+        "weights": [400,700],
+        "url": "https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap"
+      }
+    ]
+  },
+
+  "globalStyles": {
+    "colors": {
+      "primary": "#327dff",
+      "primaryLight": "#6ea5ff",
+      "primaryDark": "#1b55c9",
+      "textMain": "#222",
+      "textMuted": "#6b7686",
+      "bgLight": "#ffffff",
+      "bgSection": "#f6f9ff",
+      "gradientOcean": "linear-gradient(135deg,#3c8ce7 0%,#00eaff 100%)"
+    },
+    "breakpoints": {
+      "sm": "480px",
+      "md": "768px",
+      "lg": "1024px",
+      "xl": "1280px"
+    },
+    "effects": {
+      "shadowSoft": "0 8px 18px rgba(0,0,0,0.06)",
+      "shadowCard": "0 12px 24px rgba(0,0,0,0.09)",
+      "radius": "10px",
+      "transition": "all 0.3s cubic-bezier(.25,.8,.25,1)"
+    }
+  },
+
+  "animations": [
+    {
+      "id": "fade-up",
+      "library": "GSAP",
+      "settings": {
+        "from": { "opacity": 0, "y": 40 },
+        "to": { "opacity": 1, "y": 0 },
+        "duration": 0.9,
+        "ease": "power3.out",
+        "stagger": 0.15,
+        "trigger": "onLoad"
+      }
+    },
+    {
+      "id": "parallax-hero",
+      "library": "Vanilla",
+      "settings": {
+        "selector": ".hero",
+        "speed": 0.35,
+        "type": "scroll",
+        "axis": "y"
+      }
+    },
+    {
+      "id": "infinite-wave",
+      "library": "CSS",
+      "settings": {
+        "keyframes": "moveWave",
+        "duration": "12s",
+        "timing": "linear",
+        "iteration": "infinite"
+      }
+    },
+    {
+      "id": "ripple-button",
+      "library": "JavaScript",
+      "settings": {
+        "selector": "[data-ripple]",
+        "color": "rgba(255,255,255,.45)",
+        "duration": 600
+      }
+    }
+  ],
+
+  "pages": [
+    {
+      "id": "home",
+      "file": "index.html",
+      "title": "Tidal Trips – Find Epic Travel Deals",
+      "sections": [
+        {
+          "id": "nav",
+          "type": "navbar",
+          "layout": "flexBetween",
+          "content": {
+            "logo": {
+              "text": "TidalTrips",
+              "style": { "fontWeight": 700, "letterSpacing": "-.5px" }
+            },
+            "links": [
+              { "label": "Destinations", "href": "#explore" },
+              { "label": "Deals", "href": "#deals" },
+              { "label": "Stories", "href": "#stories" }
+            ],
+            "rightActions": [
+              { "icon": "bell", "href": "#", "badge": 3 },
+              { "icon": "inbox", "href": "#", "badge": 1 },
+              { "avatar": "img/user.jpg", "href": "#profile" }
+            ]
+          },
+          "styles": {
+            "position": "fixed",
+            "top": 0,
+            "width": "100%",
+            "height": "72px",
+            "backdropFilter": "saturate(180%) blur(12px)",
+            "bg": "rgba(255,255,255,0.75)"
+          }
+        },
+        {
+          "id": "hero",
+          "type": "hero",
+          "height": "92vh",
+          "content": {
+            "media": {
+              "type": "video",
+              "src": "{{assets.images.heroVideo}}",
+              "poster": "{{assets.images.fallbackHero}}",
+              "muted": true,
+              "loop": true,
+              "autoplay": true
+            },
+            "overlay": {
+              "color": "rgba(0,0,0,.35)"
+            },
+            "headline": {
+              "pre": "Discover jaw-dropping deals and craft",
+              "emphasised": "Epic Journeys",
+              "post": "around the globe"
+            },
+            "subline": "Travel to 120+ countries and feel like you belong everywhere.",
+            "cta": {
+              "icon": "playHexagon",
+              "label": "Watch 40s teaser",
+              "link": "#videoModal"
+            },
+            "searchWidget": {
+              "inputs": [
+                {
+                  "id": "dest",
+                  "label": "Where to?",
+                  "type": "text",
+                  "placeholder": "e.g. Lisbon"
+                },
+                {
+                  "id": "daterange",
+                  "label": "Dates",
+                  "type": "daterange",
+                  "placeholder": "Select dates"
+                },
+                {
+                  "id": "guests",
+                  "label": "Travelers",
+                  "type": "select",
+                  "options": [1,2,3,4,5,6]
+                }
+              ],
+              "submitBtn": {
+                "text": "Search",
+                "style": "primary-rounded",
+                "animation": "ripple-button"
+              }
+            }
+          },
+          "styles": {
+            "textAlign": "center",
+            "color": "#fff",
+            "waveDivider": true
+          },
+          "animations": ["fade-up","parallax-hero","ripple-button"]
+        },
+
+        {
+          "id": "explore",
+          "type": "gridCards",
+          "bg": "{{globalStyles.colors.bgSection}}",
+          "title": "Explore the Planet",
+          "subtitle": "See what places are trending this month",
+          "cards": [
+            {
+              "image": "{{assets.images.destinations[0]}}",
+              "tag": "30% off",
+              "heading": "Bali, Indonesia",
+              "description": "Temple hopping & beach clubs"
+            },
+            {
+              "image": "{{assets.images.destinations[1]}}",
+              "tag": "Spring",
+              "heading": "Kyoto, Japan",
+              "description": "Cherry blossom dream"
+            },
+            {
+              "image": "{{assets.images.destinations[2]}}",
+              "tag": "New",
+              "heading": "Azores, Portugal",
+              "description": "Adventure amid volcano lakes"
+            },
+            {
+              "image": "{{assets.images.destinations[3]}}",
+              "tag": "Classic",
+              "heading": "Rome, Italy",
+              "description": "Coffee, culture & gelato"
+            }
+          ],
+          "styles": {
+            "columns": { "default": 2, "lg": 4 },
+            "gap": "24px",
+            "cardRadius": "{{globalStyles.effects.radius}}",
+            "cardShadow": "{{globalStyles.effects.shadowCard}}"
+          },
+          "animations": ["fade-up"]
+        },
+
+      
+        {
+          "id": "cta",
+          "type": "splitBanner",
+          "bg": "{{globalStyles.colors.gradientOcean}}",
+          "content": {
+            "headline": "Ready to ride the next wave?",
+            "subline": "Plan your getaway in < 5 minutes.",
+            "btn": {
+              "label": "Start Planning",
+              "href": "#",
+              "style": "white-outline"
+            }
+          },
+          "animations": ["fade-up"]
+        },
+
+    
+        {
+          "id": "footer",
+          "type": "footer",
+          "content": {
+            "columns": [
+              {
+                "title": "Company",
+                "links": [ "About", "Careers", "Blog", "Press" ]
+              },
+              {
+                "title": "Support",
+                "links": [ "Help Center", "Cancellation Options", "COVID-19", "Neighborhood Support" ]
+              },
+              {
+                "title": "Legal",
+                "links": [ "Terms", "Privacy", "Cookies" ]
+              }
+            ],
+            "social": ["facebook","instagram","twitter","youtube"]
+          },
+          "styles": {
+            "bg": "#0f172a",
+            "color": "#a4b0c0",
+            "linkHover": "{{globalStyles.colors.primaryLight}}"
+          }
+        }
+      ]
+    }
+  ],
+
+  "scripts": [
+    { "src": "https://unpkg.com/@popperjs/core@2" },
+    { "src": "https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" },
+    { "src": "https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" },
+
+    {
+      "file": "js/main.js",
+      "content": "// DOMContentLoaded bootstrapping, GSAP init, ripple effect implementation\nimport { gsap } from 'gsap';\nimport { ScrollTrigger } from 'gsap/ScrollTrigger';\ngsap.registerPlugin(ScrollTrigger);\n\n/* fade-up once */\nconst fadeElements = document.querySelectorAll('[data-anim=\"fade-up\"]');\nfadeElements.forEach(el => {\n  gsap.fromTo(el, { autoAlpha:0, y:40 }, {\n    autoAlpha:1, y:0, duration:1, ease:'power3.out',\n    scrollTrigger:{ trigger: el, start:'top 85%' }\n  });\n});\n\n/* parallax hero bg */\nconst hero = document.querySelector('.hero');\nwindow.addEventListener('scroll', () => {\n  const o = window.pageYOffset;\n  hero.style.backgroundPositionY = `${o * 0.35}px`;\n});\n\n/* ripple effect on buttons */\ndocument.querySelectorAll('[data-ripple]').forEach(btn => {\n  btn.addEventListener('click', e => {\n    const circle = document.createElement('span');\n    const diameter = Math.max(btn.clientWidth, btn.clientHeight);\n    const radius = diameter / 2;\n    circle.style.width = circle.style.height = `${diameter}px`;\n    circle.style.left = `${e.clientX - btn.offsetLeft - radius}px`;\n    circle.style.top = `${e.clientY - btn.offsetTop - radius}px`;\n    circle.classList.add('ripple');\n    const ripple = btn.getElementsByClassName('ripple')[0];\n    if (ripple) ripple.remove();\n    btn.appendChild(circle);\n  });\n});"
+    }
+  ],
+
+  "styleFragments": [
+    {
+      "file": "css/main.css",
+      "content": "/* ---- GLOBAL RESET ---- */\n*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}\nhtml{scroll-behavior:smooth;}\nbody{font-family:'Poppins',sans-serif;color:#222;line-height:1.55;background:#fff;}\n\n/* hero */\n.hero{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;}\n.hero video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;}\n.hero::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.35);}/* overlay */\n.hero-content{position:relative;z-index:2;max-width:680px;padding:0 1rem;}\n.hero h1{font-family:'Merriweather',serif;font-size:clamp(2.5rem,6vw,4.2rem);font-weight:700;line-height:1.15;color:#fff;}\n.hero h1 em{font-style:italic;color:#0de1ff;}\n.hero p{margin:1rem 0 2rem;color:#f0f7ff;}\n\n/* wave divider */\n.wave{position:absolute;bottom:-1px;left:0;width:200%;height:120px;fill:#fff;animation:moveWave 12s linear infinite;}\n@keyframes moveWave{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}\n\n/* search widget */\n.search-box{background:#fff;border-radius:12px;padding:1rem;box-shadow:0 8px 20px rgba(0,0,0,.12);display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;}\n.search-box input,.search-box select{border:1px solid #dce1ef;padding:.6rem .8rem;border-radius:8px;font-size:.9rem;width:100%;}\n.search-box button{background:#327dff;color:#fff;border:none;padding:.8rem 2.2rem;border-radius:40px;font-weight:600;cursor:pointer;overflow:hidden;position:relative;}\n.search-box button:hover{background:#1b55c9;}\n.ripple{position:absolute;border-radius:50%;transform:scale(0);animation:ripple 600ms linear;opacity:.75;background:rgba(255,255,255,.45);}\n@keyframes ripple{to{transform:scale(4);opacity:0;}}\n\n/* cards */\n.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:var(--shadowCard);transition:transform .25s ease,box-shadow .25s ease;}\n.card:hover{transform:translateY(-4px);box-shadow:0 15px 30px rgba(0,0,0,.12);}..."
+    }
+  ],
+
+  "svgDefs": [
+    {
+      "name": "waveDivider",
+      "markup": "<svg class='wave' viewBox='0 0 1200 120'><path d='M0 0h1200v120H0zM0 0c150 100 350 100 500 0s350-100 500 0v120H0z'></path></svg>"
+    },
+    {
+      "name": "playHexagon",
+      "markup": "<svg width='56' height='56' viewBox='0 0 100 100' fill='none'><polygon points='50 3 93 25 93 75 50 97 7 75 7 25' fill='rgba(50,125,255,0.95)'/><path d='M40 34v32l26-16-26-16z' fill='#fff'/></svg>"
+    }
+  ],
+
+  "notes": "Design tweaks introduced: • Hexagon play button instead of circle • New font pair (Poppins + Merriweather) • Stronger parallax via video background • Ocean gradient banner CTA • Card grid uses soft twin shadows • Color palette shifts from violet to azure-cyan. No copyrighted imagery included – replace stock placeholders before production."
+}

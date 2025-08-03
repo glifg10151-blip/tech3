@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tidal Trips – Find Epic Travel Deals</title>
+    <meta name="description" content="Discover jaw-dropping travel deals and craft epic journeys around the globe. Travel to 120+ countries with TidalTrips.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#" class="logo-text">TidalTrips</a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#explore" class="nav-link">Destinations</a>
+                <a href="#deals" class="nav-link">Deals</a>
+                <a href="#stories" class="nav-link">Stories</a>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="nav-dropdown" id="notificationDropdown">
+                    <a href="#" class="nav-icon" aria-label="Notifications" id="notificationTrigger">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="badge">3</span>
+                    </a>
+                    <div class="dropdown-menu" id="notificationMenu">
+                        <div class="dropdown-header">
+                            <h4>Notifications</h4>
+                            <span class="notification-count">3 new</span>
+                        </div>
+                        <div class="dropdown-content">
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                                    </svg>
+                                </div>
+                                <div class="notification-content">
+                                    <p><strong>New Deal Alert!</strong> 40% off Bali packages</p>
+                                    <span class="notification-time">2 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                        <path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"></path>
+                                    </svg>
+                                </div>
+                                <div class="notification-content">
+                                    <p><strong>Weather Update:</strong> Perfect conditions in Kyoto for cherry blossoms</p>
+                                    <span class="notification-time">1 hour ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                    </svg>
+                                </div>
+                                <div class="notification-content">
+                                    <p><strong>Review Request:</strong> How was your trip to Rome?</p>
+                                    <span class="notification-time">3 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdown-footer">
+                            <a href="#" class="view-all-link">View all notifications</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="nav-dropdown" id="messageDropdown">
+                    <a href="#" class="nav-icon" aria-label="Messages" id="messageTrigger">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span class="badge">1</span>
+                    </a>
+                    <div class="dropdown-menu" id="messageMenu">
+                        <div class="dropdown-header">
+                            <h4>Messages</h4>
+                            <span class="notification-count">1 new</span>
+                        </div>
+                        <div class="dropdown-content">
+                            <div class="message-item unread">
+                                <div class="message-avatar">
+                                    <img src="img/support-avatar.jpg" alt="Support" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                    <div class="avatar-fallback" style="display:none;">S</div>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-header">
+                                        <span class="sender-name">TidalTrips Support</span>
+                                        <span class="message-time">5 min ago</span>
+                                    </div>
+                                    <p class="message-preview">Your booking confirmation for Maldives Paradise Resort is ready! Check your email for details.</p>
+                                </div>
+                            </div>
+                            <div class="message-item">
+                                <div class="message-avatar">
+                                    <img src="img/agent-avatar.jpg" alt="Travel Agent" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                    <div class="avatar-fallback" style="display:none;">T</div>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-header">
+                                        <span class="sender-name">Travel Agent - Lisa</span>
+                                        <span class="message-time">2 hours ago</span>
+                                    </div>
+                                    <p class="message-preview">I've found some amazing deals for your upcoming Paris trip. Would you like to schedule a call?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdown-footer">
+                            <a href="#" class="view-all-link">View all messages</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-avatar">
+                    <img src="img/user.jpg" alt="User Avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="avatar-fallback" style="display:none;">U</div>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero" data-anim="fade-up">
+        <div class="hero-media">
+            <video autoplay muted loop playsinline poster="back.png">
+                <source src="video/hero-video.mp4" type="video/mp4">
+            </video>
+            <img src="back.png" alt="Beautiful Travel Destination" class="hero-fallback">
+        </div>
+        
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-headline">
+                <span class="pre-text">Discover jaw-dropping deals and craft</span>
+                <em class="emphasized-text">Epic Journeys</em>
+                <span class="post-text">around the globe</span>
+            </h1>
+            
+            <p class="hero-subline">Travel to 120+ countries and feel like you belong everywhere.</p>
+            
+            <div class="hero-cta">
+                <button class="cta-button" data-modal="videoModal" aria-label="Watch 40s teaser">
+                    <svg class="play-icon" width="56" height="56" viewBox="0 0 100 100" fill="none">
+                        <polygon points="50 3 93 25 93 75 50 97 7 75 7 25" fill="rgba(50,125,255,0.95)"/>
+                        <path d="M40 34v32l26-16-26-16z" fill="#fff"/>
+                    </svg>
+                    <span>Watch 40s teaser</span>
+                </button>
+            </div>
+            
+            <div class="search-widget" data-anim="fade-up">
+                <form class="search-box" id="searchForm">
+                    <div class="search-field">
+                        <label for="destination">Where to?</label>
+                        <input type="text" id="destination" name="destination" placeholder="e.g. Lisbon" autocomplete="off">
+                        <div class="suggestions" id="suggestions"></div>
+                    </div>
+                    
+                    <div class="search-field">
+                        <label for="dates">Dates</label>
+                        <input type="text" id="dates" name="dates" placeholder="Select dates" readonly>
+                    </div>
+                    
+                    <div class="search-field">
+                        <label for="travelers">Travelers</label>
+                        <select id="travelers" name="travelers">
+                            <option value="1">1 traveler</option>
+                            <option value="2">2 travelers</option>
+                            <option value="3">3 travelers</option>
+                            <option value="4">4 travelers</option>
+                            <option value="5">5 travelers</option>
+                            <option value="6">6+ travelers</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="search-submit" data-ripple>
+                        <span>Search</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Wave Divider -->
+        <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0 0h1200v120H0zM0 0c150 100 350 100 500 0s350-100 500 0v120H0z"></path>
+        </svg>
+    </section>
+
+    <!-- Explore Section -->
+    <section class="explore" id="explore" data-anim="fade-up">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explore the Planet</h2>
+                <p>See what places are trending this month</p>
+            </div>
+            
+            <div class="destination-grid">
+                <div class="destination-card" data-anim="fade-up">
+                    <div class="card-image">
+                        <img src="img/dest_bali.jpg" alt="Bali, Indonesia" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=400&h=300&fit=crop'">
+                        <div class="card-tag discount">30% off</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Bali, Indonesia</h3>
+                        <p>Temple hopping & beach clubs</p>
+                        <div class="card-price">From $599</div>
+                    </div>
+                </div>
+                
+                <div class="destination-card" data-anim="fade-up">
+                    <div class="card-image">
+                        <img src="img/dest_kyoto.jpg" alt="Kyoto, Japan" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&h=300&fit=crop'">
+                        <div class="card-tag season">Spring</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Kyoto, Japan</h3>
+                        <p>Cherry blossom dream</p>
+                        <div class="card-price">From $899</div>
+                    </div>
+                </div>
+                
+                <div class="destination-card" data-anim="fade-up">
+                    <div class="card-image">
+                        <img src="img/dest_azores.jpg" alt="Azores, Portugal" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop'">
+                        <div class="card-tag new">New</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Azores, Portugal</h3>
+                        <p>Adventure amid volcano lakes</p>
+                        <div class="card-price">From $749</div>
+                    </div>
+                </div>
+                
+                <div class="destination-card" data-anim="fade-up">
+                    <div class="card-image">
+                        <img src="img/dest_rome.jpg" alt="Rome, Italy" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=400&h=300&fit=crop'">
+                        <div class="card-tag classic">Classic</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Rome, Italy</h3>
+                        <p>Coffee, culture & gelato</p>
+                        <div class="card-price">From $649</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals Section -->
+    <section class="deals" id="deals" data-anim="fade-up">
+        <div class="container">
+            <div class="section-header">
+                <h2>Exclusive Travel Deals</h2>
+                <p>Limited-time offers you won't find anywhere else</p>
+            </div>
+            
+            <div class="deals-grid">
+                <div class="deal-card featured" data-anim="fade-up">
+                    <div class="deal-badge">Featured Deal</div>
+                    <div class="deal-image">
+                        <img src="img/deal_maldives.jpg" alt="Maldives Resort Deal" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=300&fit=crop'">
+                        <div class="deal-discount">Save 45%</div>
+                    </div>
+                    <div class="deal-content">
+                        <h3>Maldives Paradise Resort</h3>
+                        <p>7 nights in overwater villa with all meals included</p>
+                        <div class="deal-price">
+                            <span class="original-price">$4,999</span>
+                            <span class="current-price">$2,749</span>
+                        </div>
+                        <div class="deal-details">
+                            <span class="deal-duration">⏰ 3 days left</span>
+                            <span class="deal-rating">⭐ 4.9/5</span>
+                        </div>
+                        <button class="deal-btn" data-ripple>Book Now</button>
+                    </div>
+                </div>
+                
+                <div class="deal-card" data-anim="fade-up">
+                    <div class="deal-badge">Flash Sale</div>
+                    <div class="deal-image">
+                        <img src="img/deal_paris.jpg" alt="Paris City Break" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1502602898536-47ad22581b52?w=500&h=300&fit=crop'">
+                        <div class="deal-discount">Save 30%</div>
+                    </div>
+                    <div class="deal-content">
+                        <h3>Paris City Break</h3>
+                        <p>4 nights in boutique hotel near Eiffel Tower</p>
+                        <div class="deal-price">
+                            <span class="original-price">$1,299</span>
+                            <span class="current-price">$909</span>
+                        </div>
+                        <div class="deal-details">
+                            <span class="deal-duration">⏰ 24 hrs left</span>
+                            <span class="deal-rating">⭐ 4.7/5</span>
+                        </div>
+                        <button class="deal-btn" data-ripple>Book Now</button>
+                    </div>
+                </div>
+                
+                <div class="deal-card" data-anim="fade-up">
+                    <div class="deal-badge">Early Bird</div>
+                    <div class="deal-image">
+                        <img src="img/deal_safari.jpg" alt="African Safari Adventure" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=500&h=300&fit=crop'">
+                        <div class="deal-discount">Save 25%</div>
+                    </div>
+                    <div class="deal-content">
+                        <h3>African Safari Adventure</h3>
+                        <p>10-day safari experience in Kenya & Tanzania</p>
+                        <div class="deal-price">
+                            <span class="original-price">$3,599</span>
+                            <span class="current-price">$2,699</span>
+                        </div>
+                        <div class="deal-details">
+                            <span class="deal-duration">⏰ 1 week left</span>
+                            <span class="deal-rating">⭐ 4.8/5</span>
+                        </div>
+                        <button class="deal-btn" data-ripple>Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stories Section -->
+    <section class="stories" id="stories" data-anim="fade-up">
+        <div class="container">
+            <div class="section-header">
+                <h2>Travel Stories & Inspiration</h2>
+                <p>Real experiences from real travelers around the world</p>
+            </div>
+            
+            <div class="stories-grid">
+                <div class="story-card large" data-anim="fade-up">
+                    <div class="story-image">
+                        <img src="img/story_iceland.jpg" alt="Iceland Northern Lights" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1483347756197-71ef80e95f73?w=600&h=400&fit=crop'">
+                        <div class="story-category">Adventure</div>
+                    </div>
+                    <div class="story-content">
+                        <div class="story-meta">
+                            <span class="story-author">Sarah Johnson</span>
+                            <span class="story-date">Dec 15, 2024</span>
+                        </div>
+                        <h3>Chasing Northern Lights in Iceland</h3>
+                        <p>My unforgettable journey through Iceland's dramatic landscapes in search of the aurora borealis. From glacier hikes to hot springs...</p>
+                        <div class="story-stats">
+                            <span>❤️ 1.2k</span>
+                            <span>💬 89</span>
+                            <span>📍 Iceland</span>
+                        </div>
+                        <a href="#" class="story-link">Read Full Story</a>
+                    </div>
+                </div>
+                
+                <div class="story-card" data-anim="fade-up">
+                    <div class="story-image">
+                        <img src="img/story_vietnam.jpg" alt="Vietnam Street Food" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=400&h=300&fit=crop'">
+                        <div class="story-category">Culture</div>
+                    </div>
+                    <div class="story-content">
+                        <div class="story-meta">
+                            <span class="story-author">Mike Chen</span>
+                            <span class="story-date">Dec 10, 2024</span>
+                        </div>
+                        <h3>Street Food Paradise in Vietnam</h3>
+                        <p>A culinary adventure through Ho Chi Minh City's vibrant street food scene...</p>
+                        <div class="story-stats">
+                            <span>❤️ 890</span>
+                            <span>💬 45</span>
+                        </div>
+                        <a href="#" class="story-link">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="story-card" data-anim="fade-up">
+                    <div class="story-image">
+                        <img src="img/story_peru.jpg" alt="Machu Picchu Trek" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=400&h=300&fit=crop'">
+                        <div class="story-category">Hiking</div>
+                    </div>
+                    <div class="story-content">
+                        <div class="story-meta">
+                            <span class="story-author">Emma Rodriguez</span>
+                            <span class="story-date">Dec 5, 2024</span>
+                        </div>
+                        <h3>Inca Trail to Machu Picchu</h3>
+                        <p>The challenging but rewarding 4-day trek through ancient Incan ruins...</p>
+                        <div class="story-stats">
+                            <span>❤️ 1.5k</span>
+                            <span>💬 67</span>
+                        </div>
+                        <a href="#" class="story-link">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="story-card" data-anim="fade-up">
+                    <div class="story-image">
+                        <img src="img/story_morocco.jpg" alt="Morocco Desert" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1539650116574-75c0c6d73d11?w=400&h=300&fit=crop'">
+                        <div class="story-category">Desert</div>
+                    </div>
+                    <div class="story-content">
+                        <div class="story-meta">
+                            <span class="story-author">David Park</span>
+                            <span class="story-date">Nov 28, 2024</span>
+                        </div>
+                        <h3>Sahara Desert Under Stars</h3>
+                        <p>Sleeping under a blanket of stars in Morocco's vast Sahara Desert...</p>
+                        <div class="story-stats">
+                            <span>❤️ 743</span>
+                            <span>💬 23</span>
+                        </div>
+                        <a href="#" class="story-link">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" data-anim="fade-up">
+        <div class="cta-content">
+            <h2>Ready to ride the next wave?</h2>
+            <p>Plan your getaway in &lt; 5 minutes.</p>
+            <button class="cta-btn" data-ripple>
+                <span>Start Planning</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12,5 19,12 12,19"></polyline>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#press">Press</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#cancellation">Cancellation Options</a></li>
+                        <li><a href="#covid">COVID-19</a></li>
+                        <li><a href="#neighborhood">Neighborhood Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#terms">Terms</a></li>
+                        <li><a href="#privacy">Privacy</a></li>
+                        <li><a href="#cookies">Cookies</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column social-column">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987 6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.328-1.297C4.243 14.814 3.753 13.663 3.753 12.366s.49-2.448 1.368-3.328c.88-.88 2.031-1.297 3.328-1.297s2.448.417 3.328 1.297c.88.88 1.297 2.031 1.297 3.328s-.417 2.448-1.297 3.328c-.88.8-2.031 1.297-3.328 1.297zm7.83 0c-1.297 0-2.448-.49-3.328-1.297-.88-.88-1.297-2.031-1.297-3.328s.417-2.448 1.297-3.328c.88-.88 2.031-1.297 3.328-1.297s2.448.417 3.328 1.297c.88.88 1.297 2.031 1.297 3.328s-.417 2.448-1.297 3.328c-.88.8-2.031 1.297-3.328 1.297z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TidalTrips. All rights reserved. | Made with ❤️ for travelers worldwide</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-content">
+            <button class="modal-close" data-close-modal aria-label="Close modal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="video-container">
+                <iframe src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@popperjs/core@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
